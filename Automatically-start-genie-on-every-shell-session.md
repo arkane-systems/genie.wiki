@@ -2,7 +2,7 @@ I use this code at the top of my .zprofile, which prompts me every time I enter 
 
     # Are we in the bottle?
     if [[ ! -v INSIDE_GENIE ]]; then
-      read -p "yn? * Not inside the genie bottle; enter it? "
+      read -p "yn? * Not inside the genie bottle; enter it? " yn
       echo
 
       if [[ $yn == "y" ]]; then
