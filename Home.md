@@ -2,7 +2,8 @@ Welcome to the genie wiki!
 
 This serves as a repository of tips and tricks for using genie:
 
-* [[Outside-bottle warning]]
+* [[A note on environment variables and cwd]]
 * [[Automatically start genie on every shell session]]
 * [[Arch issues]]
-
+* [["Open a linux shell" and genie]]
+* [[Outside-bottle warning]]
