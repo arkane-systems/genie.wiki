@@ -1,5 +1,3 @@
-# About environment variables and cwd
-
 **(The definitive answers to these issues.)**
 
 You should note that genie creates a _de facto_ container within WSL in which _systemd(1)_ runs as pid 1, init, and as such expects to set up the system environment itself, and for PAM to set up user environments when a user session is created (i.e., when using _genie -s_ or _genie -c_, via _runuser(1)_. As such, unlike using WSL without genie, a complete user session with its own environment is created, rather than simply spawning a shell under Microsoft's pseudo-init.
