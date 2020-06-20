@@ -10,11 +10,11 @@ Thus:
 
 ## Path
 
-genie does not copy the outside-bottle $PATH to inside the bottle, the Right Thing to do to preserve alterations made by _systemd_ services, etc., nor does it attempt to append the Windows path to the inside-bottle $PATH itself.
+genie does not copy the outside-bottle $PATH to inside the bottle when invoked as a login shell (i.e., with _genie -s_). In this scenario, genie honors login semantics, just like, for example, _ssh(1)_ or other remote-login utilities do. This is because it is the Right Thing to do to preserve alterations made by _systemd_ services, etc., in order to not break Linux-side functionality.  If you want Windows directories included in your $PATH from a login shell, include them in your .login.
 
-Where _genie -s_ (spawns a login shell) is concerned, **this will not be changed**. Don't even ask. That is to say, when a login shell is requested, genie honors login semantics, just like, for example, _ssh(1)_ or other remote-login utilities do. If you want Windows directories included in your $PATH from a login shell, include them in your .login.
+Where _genie -c_ (executes a specific command) is concerned, it preserves the Windows $PATH in the WSL environment just as vanilla WSL does.
 
-Where _genie -c_ (executes a specific command) is concerned, it makes more sense (and doesn't violate semantics) in automatically splicing directories from the Windows path into $PATH for the duration of that command execution. genie does not do this presently, but unless and until I get around to making the relevant modifications myself, I am willing to accept PRs for this _for genie -c only_.
+See also: [["Open a linux shell" and genie]].
 
 ## Other Environment Variables
 
