@@ -1,5 +1,3 @@
-# Waiting for the user systemd
-
 If your distribution (or your personal configuration) makes use of per-user _systemd_ instances, or related functionality such as the _systemd-logind_ linger feature, you may find the following code snippets useful to avoid errors should your dotfiles invoke functionality that is started by these, or should you wish to delay the first prompt until these have fully started.
 
 This first snippet checks to make sure that it is being executed inside the bottle, and if so, waits until the user systemd has entered the running state before continuing:
