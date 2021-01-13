@@ -8,9 +8,7 @@ Thus:
 
 ## Path
 
-genie does not copy the outside-bottle $PATH to inside the bottle when invoked as a login shell (i.e., with _genie -s_). In this scenario, genie honors login semantics, just like, for example, _ssh(1)_ or other remote-login utilities do. This is because it is the Right Thing to do to preserve alterations made by _systemd_ services, etc., in order to not break Linux-side functionality.  If you want Windows directories included in your $PATH from a login shell, include them in your .login.
-
-Where _genie -c_ (executes a specific command) is concerned, it preserves the Windows $PATH in the WSL environment just as vanilla WSL does.
+Since 1.30, genie merges the outside-bottle $PATH, including the Windows $PATH, with the Linux default path to create the path for your user session.
 
 See also: [["Open a linux shell" and genie]].
 
