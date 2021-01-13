@@ -8,17 +8,15 @@ Thus:
 
 ## Path
 
-Since 1.30, genie merges the outside-bottle $PATH, including the Windows $PATH, with the Linux default path to create the path for your user session.
+Since 1.30, if the `clone-path` setting in _/etc/genie.ini_ is set to `true`, genie merges the outside-bottle $PATH, including the Windows $PATH, with the Linux default path to create the path for your user session. Otherwise, the outer $PATH is not merged.
 
 See also: [["Open a linux shell" and genie]].
 
 ## Other Environment Variables
 
-By default, only a very limited set of environmental variables (those needed to make interop work) are copied from outside to inside the bottle, in order to preserve the parts of the environment created by _systemd(1)_ and systemd services, both system and user. genie's mechanism for doing this can be seen in _/lib/genie/dumpwslenv.sh_ (which saves the WSL-specific environment variables to a temp file under _/run_) and _/lib/systemd/system-environment-generators/10-genie-envar.sh_ (which sets them in the bottle environment).
+By default, only a very limited set of environmental variables (those needed to make interop work) are copied from outside to inside the bottle, in order to preserve the parts of the environment created by _systemd(1)_ and systemd services, both system and user.
 
-If you need to copy other environment variables, you can add additional variables to _dumpwslenv.sh_; this, though, should be done with care, since depending on what you have installed inside the bottle, blanket overwriting of the systemd/PAM environment will break things. Trying to use this mechanism to transfer $PATH over will almost definitely break things.
-
-I will accept PRs to improve this mechanism, but unless you have a very good and generally applicable argument to make, not to increase the environment variables copied by default.
+If you need to copy other environment variables, you can add additional variables to the `clone-env` setting in the _/etc/genie.ini_ file. Note, however, that trying to use this mechanism to transfer $PATH over rather than using the `clone-path` mechanism will almost definitely break things.
 
 ## Cwd
 
