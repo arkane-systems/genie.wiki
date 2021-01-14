@@ -8,3 +8,4 @@ This serves as a repository of tips and tricks for using genie:
 * [["Open a linux shell" and genie]]
 * [[Outside-bottle warning]]
 * [[Waiting for the user systemd]]
+* [[Command "code" not found for VScode remote? Here's a solution]]
