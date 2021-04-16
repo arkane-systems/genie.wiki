@@ -1,0 +1,38 @@
+# auditd.service
+
+Fails with the following error(s):
+
+```
+Error - audit support not in kernel
+Cannot open netlink audit socket
+```
+
+The default WSL kernel does not include auditing support. If you have a use case for auditing under WSL, compile and use a custom kernel which includes it. Otherwise, disable/mask this unit.
+
+# multipathd.service
+
+Fails with the following error:
+
+```
+Condition check resulted in Device-Mapper Multipath Device Controller being skipped.
+```
+
+The default WSL kernel does not include the multipath support. If you have a use case for multipath under WSL, compile and use a custom kernel which includes it. Otherwise, disable/mask this unit.
+
+# systemd-remount-fs.service
+
+Fails with the following error:
+
+```
+mount: /: can't find LABEL=cloudimg-rootfs.
+```
+
+This occurs because systemd-remount-fs is trying to remount the root partition to make sure that it has the options configured in /etc/fstab; and the Ubuntu default /etc/fstab assumes that the root partition is labeled "cloudimg-rootfs". This isn't the case under WSL (the root partition is one of its .vhdx files), so the remount fails. (This isn't strictly a problem with the service - you'd get the same error if you tried to remount / manually.)
+
+There are two ways to solve this one: either find the device the root partition is mounted from (probably /dev/sdb, but check first), and label it appropriately:
+
+```
+sudo e2label /dev/sdb cloudimg-rootfs
+```
+
+or, if you're happy with the existing mount options for your root filesystem, simply delete the line for / from /etc/fstab entirely. WSL mounts it for you automatically and with reasonable options when starting up the distro, so unless you know that you need something different, there's not actually any point in having it there.
