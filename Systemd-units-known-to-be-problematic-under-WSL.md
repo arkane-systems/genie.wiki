@@ -19,6 +19,10 @@ Condition check resulted in Device-Mapper Multipath Device Controller being skip
 
 The default WSL kernel does not include the multipath support. If you have a use case for multipath under WSL, compile and use a custom kernel which includes it. Otherwise, disable/mask this unit.
 
+# systemd-modules-load.service
+
+The default WSL kernel does not require any kernel modules, and any modules supplied by a distribution are unlikely to match the WSL-supplied kernel. Unless you are running a custom kernel with module support compiled in/in use, or have otherwise supplied suitable module support, disable/mask this unit.
+
 # systemd-remount-fs.service
 
 Fails with the following error:
