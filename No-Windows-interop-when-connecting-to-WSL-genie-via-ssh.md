@@ -2,12 +2,9 @@ This problem isn't actually a _genie_ issue, it's because _sshd_ doesn't pass on
 
 But all is not lost. To get these back, we detect when we're running under _ssh_ and can then export them from the _systemd_ environment block and import them in the _ssh_ session. Put this at the top of your profile:
 
-```
+```bash
 if [[ -v SSH_CLIENT ]]; then
-  TMPFILE=$(mktemp)
-  systemctl show-environment | awk '{print "export "$0}' >> $TMPFILE
-  source $TMPFILE
-  rm $TMPFILE
+  source <(systemctl show-environment | awk '{print "export "$0}')
 fi
 ```
 
