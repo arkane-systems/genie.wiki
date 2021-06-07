@@ -20,13 +20,17 @@ Condition check resulted in Device-Mapper Multipath Device Controller being skip
 The default WSL kernel does not include the multipath support. If you have a use case for multipath under WSL, compile and use a custom kernel which includes it. Otherwise, disable/mask this unit.
 
 # ssh.service
-fails to start with the following error:
-`ssh.service: Failed with result 'exit-code'.`
+ssh.service fails to start with the following error:
+
+```ssh.service: Failed with result 'exit-code'.```
+
 when running /usr/sbin/sshd you get the error:
-`sshd: no hostkeys available -- exiting.`
+
+```sshd: no hostkeys available -- exiting.```
 
 The fix is to run:
-`ssh-keygen -A` 
+
+```ssh-keygen -A```
 
 
 # systemd-modules-load.service
