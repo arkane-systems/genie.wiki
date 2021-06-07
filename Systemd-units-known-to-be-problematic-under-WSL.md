@@ -35,7 +35,7 @@ sshd: no hostkeys available -- exiting.
 The fix is to run:
 
 ```
-ssh-keygen -A
+sudo ssh-keygen -A
 ```
 
 
