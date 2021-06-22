@@ -15,7 +15,7 @@ If you want to enter the bottle every time, you can replace everything inside th
 
     # Are we in the bottle?
     if [[ ! -v INSIDE_GENIE ]]; then
-      read -t 3 -p "yn? * Preparing to enter genie bottle (in 3s); abort? "
+      read -t 3 -p "yn? * Preparing to enter genie bottle (in 3s); abort? " yn
       echo
 
       if [[ $yn != "y" ]]; then
