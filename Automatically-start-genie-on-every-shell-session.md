@@ -21,7 +21,7 @@ If you want to enter the bottle every time, you can replace everything inside th
       if [[ $yn != "y" ]]; then
         echo "Starting genie:"
         exec /usr/bin/genie -s
-      fi                                                                                                                               
+      fi
     fi
 
 will automatically enter the bottle _unless_ you enter `y` to abort within three seconds; entering `n` or waiting for the timeout runs genie.
