@@ -11,5 +11,6 @@ This serves as a repository of tips and tricks for using genie:
 * [["Open a linux shell" and genie]]
 * [[Outside-bottle warning]]
 * [[Passing environment variables when using genie -c]]
+* [[Running VS Code server for WSL inside genie bottle]]
 * [[Systemd units known to be problematic under WSL]]
 * [[Waiting for the user systemd]]
