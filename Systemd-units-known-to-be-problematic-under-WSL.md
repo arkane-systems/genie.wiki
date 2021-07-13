@@ -7,7 +7,7 @@ Error - audit support not in kernel
 Cannot open netlink audit socket
 ```
 
-The default WSL kernel does not include auditing support. If you have a use case for auditing under WSL, compile and use a custom kernel which includes it. Otherwise, disable/mask this unit.
+The default WSL kernel does not include auditing support. (If you have a use case for auditing under WSL, compile and use a custom kernel which includes it.) Even if this is done, auditd does not support running within a PID namespace, which both the genie bottle and WSL itself are. auditd cannot be made to work under WSL at this time. Disable/mask this unit.
 
 # multipathd.service
 
