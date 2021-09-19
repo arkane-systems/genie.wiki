@@ -6,7 +6,7 @@ Here is a hack I currently use to run VS Code server inside the bottle. Go to `%
 
 ```bash
 # Check if inside bottle
-if ! genie -b > /dev/null; then
+if command -v genie > /dev/null && ! genie -b > /dev/null; then
         # Rerun current script inside bottle
         exec genie -c "$0" "$@"
 fi
