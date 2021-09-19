@@ -2,7 +2,7 @@
 
 When running `code` from WSL, the VS Code server is always launched outside the bottle even if the `code` command is called inside the bottle. This may be inconvenient in some cases, such as not being able to execute `systemctl` commands inside a VS Code console.
 
-Here is a hack I currently use to run VS Code server inside the bottle. Go to `%USERPROFILE%\.vscode\extensions\` (on Windows) and find the folder with name `ms-vscode-remote.remote-wsl-*` where `*` is usually a version number. Then navigate to `scripts` folder. There should be three files under the folder, called `wslServer.sh`, `wslCode.sh` and `wslDownload.sh` respectively. Prepend the following lines to `wslServer.sh`:
+Here is a hack I currently use to run VS Code server inside the bottle. Go to `%USERPROFILE%\.vscode\extensions\` (on Windows) and find the folder with name `ms-vscode-remote.remote-wsl-*` where `*` is usually a version number. There could be multiple versions of the extension stored. Pick the newest version. Then navigate to `scripts` folder. There should be three files under the folder, called `wslServer.sh`, `wslCode.sh` and `wslDownload.sh` respectively. Prepend the following lines to `wslServer.sh`:
 
 ```bash
 # Check if inside bottle
