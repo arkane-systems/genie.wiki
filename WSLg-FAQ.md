@@ -1,5 +1,3 @@
-# WSLg FAQ
-
 There are certain issues that should be born in mind if one intends to run _genie_ and WSLg together.
 
 ## multi-user.target
