@@ -1,3 +1,13 @@
+# apparmor.service
+
+Even with an AppArmor-supporting kernel, the service runs but exits with the message "Not starting AppArmor in container."
+
+This is working as intended since WSL technically is a container, but leaves the system insecure. To make AppArmor operate normally under WSL 2, an AppArmor patch is required.
+
+Please see this article for further details and the patch:
+
+https://randombytes.substack.com/p/apparmor-on-wsl-2
+
 # auditd.service
 
 Fails with the following error(s):
