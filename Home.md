@@ -4,7 +4,7 @@ Welcome to the genie wiki!
 
 This serves as a repository of tips and tricks for using genie:
 
-* [[When genie preserves Win environment variables and `cwd`]]
+* [[When genie preserves Win environment variables and cwd]]
 * [[Automatically starting genie on every shell session]]
 * [[Arch Linux issues]]
 * [[Cannot access `/proc/sys/fs/binfmt_misc` under Ubuntu]]
