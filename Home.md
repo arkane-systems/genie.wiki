@@ -7,7 +7,7 @@ This serves as a repository of tips and tricks for using genie:
 * [[When genie preserves Win environment variables and cwd]]
 * [[Automatically starting genie on every shell session]]
 * [[Arch Linux issues]]
-* [[Cannot access `/proc/sys/fs/binfmt_misc` under Ubuntu]]
+* [[Cannot access /proc/sys/fs/binfmt_misc under Ubuntu]]
 * [[Command "code" not found for VSCode remote in bottle? Here's a solution]]
 * [[No Windows interop when connecting to WSL/genie via ssh]]
 * [["Open a linux shell" and genie]]
