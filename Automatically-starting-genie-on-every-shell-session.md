@@ -1,4 +1,4 @@
-I use this code at the top of my .zprofile, which prompts me every time I enter wsl (without specifying a particular command; i.e., just `wsl` alone) to enter the bottle, or not:
+I use this code at the top of my `.zprofile`, which prompts me every time I enter wsl (without specifying a particular command; i.e., just `wsl` alone) to enter the bottle, or not:
 
     # Are we in the bottle?
     if [[ ! -v INSIDE_GENIE ]]; then
