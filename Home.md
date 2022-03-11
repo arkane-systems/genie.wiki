@@ -1,5 +1,7 @@
 Welcome to the genie wiki!
 
+![WSL Genie Logo](https://github.com/arkane-systems/genie/blob/master/othersrc/docs/wslgenie.png?raw=true)
+
 This serves as a repository of tips and tricks for using genie:
 
 * [[A note on environment variables and cwd]]
