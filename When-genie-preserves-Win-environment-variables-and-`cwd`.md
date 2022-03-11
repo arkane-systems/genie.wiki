@@ -1,6 +1,6 @@
-**(Definitive answer to issues about environment variables and the current dir.)**
+**(Definitive answer to questions about when genie copies environment variables and sets the current dir.)**
 
-genie implements systemd as a [pluggable authentication module](https://en.wikipedia.org/wiki/Pluggable_authentication_module) (`PAM`) for wsl. To do this, genie creates a container within WSL in which _systemd(1)_ runs as `pid 1`, `init`. As such, it expects
+genie implements `systemd` as a [pluggable authentication module](https://en.wikipedia.org/wiki/Pluggable_authentication_module) (`PAM`) for wsl. To do this, genie creates a container within WSL in which _systemd(1)_ runs as `pid 1`, `init`. As such, it expects
  
 1. itself to set up the system environment itself, and 
 2. for the `PAM` to set up user environments when a user session is created (i.e., when using _genie -s_ or _genie -c_). 
