@@ -93,7 +93,8 @@ LoadCredential=
 
 Thanks to @xuanruiqi for tracking this one down (in [#190](https://github.com/arkane-systems/genie/issues/190)).
 
-# systemd-networkd.service & systemd-networkd-wait-online.service
+# systemd-networkd.service
+#### & systemd-networkd-wait-online.service
 
 On the default WSL2 image for Ubuntu 20.04 some cloud-native networking configurations are bundled. These try to do a DHCP-request multiple times which fail to complete, resulting in genie waiting a long time (2x 200 seconds + overhead) for a time-out. One solution for this would be to link everything network-related to `/dev/null` and remove `cloud-init` entirely, however, that is quite drastic.
 
