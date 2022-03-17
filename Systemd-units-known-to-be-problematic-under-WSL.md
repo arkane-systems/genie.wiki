@@ -92,3 +92,42 @@ LoadCredential=
 ```
 
 Thanks to @xuanruiqi for tracking this one down (in [#190](https://github.com/arkane-systems/genie/issues/190)).
+
+# systemd-networkd.service & systemd-networkd-wait-online.service
+
+On the default WSL2 image for Ubuntu 20.04 some cloud-native networking configurations are bundled. These try to do a DHCP-request multiple times which fail to complete, resulting in genie waiting a long time (2x 200 seconds + overhead) for a time-out. One solution for this would be to link everything network-related to `/dev/null` and remove `cloud-init` entirely, however, that is quite drastic.
+
+Another workaround is to change the config of `cloud-init` to not configure networking (run as root):
+
+```
+cat << EOF > /etc/cloud/cloud.cfg.d/99_nonet.cfg
+network:
+  config: disabled
+EOF
+```
+
+Cloud-init / udevadm will still try to do DHCP through dhclient, to avoid this taking a long time, change the timeout of dhclient (this is not used elsewhere):
+
+```
+sed -i 's/^timeout.*/timeout 1;/g' /etc/dhcp/dhclient.conf
+```
+
+Finally, make the `eth0` interface unmanaged so `networkd` doesn't throw out the IP-address that HyperV / WSL2 assigned to it during boot:
+
+```
+cat << EOF > /etc/systemd/network/10-eth0.network
+[Match]
+Name=eth0
+
+[Link]
+Unmanaged=yes
+
+[Network]
+DHCP=no
+
+[DHCP]
+UseDNS=false
+EOF
+```
+
+Based on issue [203](https://github.com/arkane-systems/genie/issues/203)
