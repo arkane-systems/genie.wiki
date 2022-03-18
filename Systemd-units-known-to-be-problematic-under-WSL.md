@@ -19,6 +19,14 @@ Cannot open netlink audit socket
 
 The default WSL kernel does not include auditing support. (If you have a use case for auditing under WSL, compile and use a custom kernel which includes it.) Even if this is done, auditd does not support running within a PID namespace, which both the genie bottle and WSL itself are. auditd cannot be made to work under WSL at this time. Disable/mask this unit.
 
+# cloud-init.service
+
+Some images (including the Ubuntu distro) include cloud-init, a tool used to initialize various settings for containers or virtual machines running on cloud providers. This serves no purpose under WSL, and indeed will fail after a lengthy DHCP timeout.
+
+Disable it with the following command:
+
+`touch /etc/cloud/cloud-init.disabled`
+
 # multipathd.service
 
 Fails with the following error:
@@ -48,10 +56,13 @@ The fix is to run:
 sudo ssh-keygen -A
 ```
 
-
 # systemd-modules-load.service
 
 The default WSL kernel does not require any kernel modules, and any modules supplied by a distribution are unlikely to match the WSL-supplied kernel. Unless you are running a custom kernel with module support compiled in/in use, or have otherwise supplied suitable module support, disable/mask this unit.
+
+# systemd-networkd-wait-online.service
+
+If this service is listed among the failed units when _systemd_ starts up, this indicates an issue with your network failing to configure itself properly. This is a consequence of a configuration error with another unit, most likely _cloud-init.service_ or _systemd-networkd.service_. Check the logs and see the entries for those here.
 
 # systemd-remount-fs.service
 
@@ -94,24 +105,6 @@ LoadCredential=
 Thanks to @xuanruiqi for tracking this one down (in [#190](https://github.com/arkane-systems/genie/issues/190)).
 
 # systemd-networkd.service
-#### & systemd-networkd-wait-online.service
-
-On the default WSL2 image for Ubuntu 20.04 some cloud-native networking configurations are bundled. These try to do a DHCP-request multiple times which fail to complete, resulting in genie waiting a long time (2x 200 seconds + overhead) for a time-out. One solution for this would be to link everything network-related to `/dev/null` and remove `cloud-init` entirely, however, that is quite drastic.
-
-Another workaround is to change the config of `cloud-init` to not configure networking (run as root):
-
-```
-cat << EOF > /etc/cloud/cloud.cfg.d/99_nonet.cfg
-network:
-  config: disabled
-EOF
-```
-
-Cloud-init / udevadm will still try to do DHCP through dhclient, to avoid this taking a long time, change the timeout of dhclient (this is not used elsewhere):
-
-```
-sed -i 's/^timeout.*/timeout 1;/g' /etc/dhcp/dhclient.conf
-```
 
 Finally, make the `eth0` interface unmanaged so `networkd` doesn't throw out the IP-address that HyperV / WSL2 assigned to it during boot:
 
