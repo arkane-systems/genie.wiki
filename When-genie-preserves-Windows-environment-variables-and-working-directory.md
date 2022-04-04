@@ -23,9 +23,9 @@ By default, only a very limited set of environmental variables (those needed to 
 
 If you need to copy other environment variables, you can add additional variables to the `clone-env` setting in the _/etc/genie.ini_ file. Note, however, that trying to use this mechanism to transfer $PATH over rather than using the `clone-path` mechanism will almost definitely break things.
 
-## Cwd
+## Cwd (current working directory)
 
-_genie -s_ does not preserve cwd; obeying login semantics, it runs the user's shell in the user's home directory.
+_genie -s_ and _genie -l_ do not preserve cwd; obeying login semantics, it runs the user's shell in the user's home directory.
 
 _genie -c_ does preserve cwd; the command specified runs in the current working directory, so, for example, running `wsl genie -c pwd` in the `C:\Working` directory under Windows should return `/mnt/c/Working`.
 
