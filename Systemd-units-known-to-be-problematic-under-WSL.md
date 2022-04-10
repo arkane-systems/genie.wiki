@@ -125,3 +125,14 @@ EOF
 ```
 
 Based on issue [203](https://github.com/arkane-systems/genie/issues/203)
+
+
+# fwupd-refresh.service
+
+From time to time fwupd-refresh.service fails resulting with "genie: WARNING: systemd is in degraded state, issues may occur!" when returning inside bottle.
+
+`Apr 10 11:46:04 flies-pc-wsl systemd[557225]:: Failed to set up mount namespacing: /run/systemd/unit-root/: No such device`
+`Apr 10 11:46:04 flies-pc-wsl systemd[557225]: fwupd-refresh.service: Failed at step NAMESPACE spawning /usr/bin/fwupdmgr: No such device`
+
+Solution is to mask it: `sudo systemctl mask fwupd-refresh.service`
+
