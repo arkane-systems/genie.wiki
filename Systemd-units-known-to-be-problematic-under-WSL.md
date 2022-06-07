@@ -137,7 +137,7 @@ Apr 10 11:46:04 flies-pc-wsl systemd[557225]: fwupd-refresh.service: Failed at s
 
 Apr 06 20:21:13 flies-pc-wsl systemd[498898]: systemd-timedated.service: Failed to set up mount namespacing: /run/systemd/unit-root/: No such device
 Apr 06 20:21:13 flies-pc-wsl systemd[498898]: systemd-timedated.service: Failed at step NAMESPACE spawning /lib/systemd/systemd-timedated: No such device
-"
+```
 
 
 Solution is to mask them: `sudo systemctl mask fwupd-refresh.service`
