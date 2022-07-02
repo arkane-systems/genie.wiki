@@ -2,10 +2,9 @@ I use this code at the top of my `.zprofile`, which prompts me every time I ente
 
     # Are we in the bottle?
     if [[ ! -v INSIDE_GENIE ]]; then
-      read -p "yn? * Not inside the genie bottle; enter it? " yn
-      echo
+      read "yn? * Not inside the genie bottle; enter it?"
 
-      if [[ $yn == "y" ]]; then
+      if [[ ${yn[1]} == "y" ]]; then
         echo "Starting genie:"
         exec /usr/bin/genie -s
       fi
