@@ -95,14 +95,15 @@ LoadCredential=passwd.plaintext-password.root
 LoadCredential=passwd.shell.root
 ```
 
-This functionality requires the kernel modules _sg_ and _crypto_user_, which do not exist and cannot be loaded in the stock WSL kernel. To work around this without using a custom kernel, edit the local override file for the unit with `systemctl edit systemd-sysusers.service` and add the lines:
+~~This functionality requires the kernel modules _sg_ and _crypto_user_, which do not exist and cannot be loaded in the stock WSL kernel. To work around this without using a custom kernel, edit the local override file for the unit with `systemctl edit systemd-sysusers.service` and add the lines:~~
 
-```
-[Service]
-LoadCredential=
-```
+~~`[Service]`~~
 
-Thanks to @xuanruiqi for tracking this one down (in [#190](https://github.com/arkane-systems/genie/issues/190)).
+~~`LoadCredential`~~
+
+~~Thanks to @xuanruiqi for tracking this one down (in [#190](https://github.com/arkane-systems/genie/issues/190)).~~
+
+The solution for this one has changed. [Please see this post.](https://randombytes.substack.com/p/wsl-snaps-with-private-shared-memory)
 
 # systemd-networkd.service
 
