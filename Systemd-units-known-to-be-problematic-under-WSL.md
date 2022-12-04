@@ -85,7 +85,7 @@ or, if you're happy with the existing mount options for your root filesystem, si
 
 # systemd-sysusers.service
 
-Both `systemd-sysctl.service` and `systemd-sysusers.service` loads credentials, but credentials in WSL may not work correctly.
+Both `systemd-sysctl.service` and `systemd-sysusers.service` utilize systemd credential, which may not work correctly in WSL.
 [This post describes the issue in detail.](https://randombytes.substack.com/p/wsl-snaps-with-private-shared-memory)
 
 To fix credential issues in WSL, add the following service:
