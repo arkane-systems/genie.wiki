@@ -81,29 +81,37 @@ sudo e2label /dev/sdb cloudimg-rootfs
 ```
 
 or, if you're happy with the existing mount options for your root filesystem, simply delete the line for / from /etc/fstab entirely. WSL mounts it for you automatically and with reasonable options when starting up the distro, so unless you know that you need something different, there's not actually any point in having it there.
+# systemd-sysctl.service
 
 # systemd-sysusers.service
 
-In some distributions, the _systemd-sysusers.service_ (which is responsible for ensuring that users and groups required by the system always exist in the passwd/groups files) fails when started. If this affects your distribution, a known problem is that the following lines exist in the configuration for this unit, found in the _/usr/lib/systemd/system/systemd-sysusers.service_ file:
+Both `systemd-sysctl.service` and `systemd-sysusers.service` loads credentials, but credentials in WSL may not work correctly.
+[This post describes the issue in detail.](https://randombytes.substack.com/p/wsl-snaps-with-private-shared-memory)
 
+To fix credential issues in WSL, add the following service:
 ```
-# Optionally, pick up a root password and shell for the root user from a
-# credential passed to the service manager. This is useful for importing this
-# data from nspawn's --set-credential= switch.
-LoadCredential=passwd.hashed-password.root
-LoadCredential=passwd.plaintext-password.root
-LoadCredential=passwd.shell.root
+[Unit]
+Description=Fix the /dev/shm symlink to be a mount
+DefaultDependencies=no
+Before=sysinit.target
+Before=systemd-sysctl.service # I need to add this line for systemd-sysctl.service to work
+ConditionPathExists=/dev/shm
+ConditionPathIsSymbolicLink=/dev/shm
+ConditionPathIsMountPoint=/run/shm
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rm /dev/shm
+ExecStart=/usr/bin/mkdir /dev/shm
+ExecStart=/bin/umount /run/shm
+ExecStart=/usr/bin/rmdir /run/shm
+ExecStart=/bin/mount -t tmpfs -o mode=1777,nosuid,nodev,strictatime tmpfs /dev/shm
+ExecStart=/usr/bin/ln -s /dev/shm /run/shm
+
+[Install]
+WantedBy=sysinit.target
+WantedBy=systemd-sysctl.service # I need to add this line for systemd-sysctl.service to work
 ```
-
-~~This functionality requires the kernel modules _sg_ and _crypto_user_, which do not exist and cannot be loaded in the stock WSL kernel. To work around this without using a custom kernel, edit the local override file for the unit with `systemctl edit systemd-sysusers.service` and add the lines:~~
-
-~~`[Service]`~~
-
-~~`LoadCredential`~~
-
-~~Thanks to @xuanruiqi for tracking this one down (in [#190](https://github.com/arkane-systems/genie/issues/190)).~~
-
-The solution for this one has changed. [Please see this post.](https://randombytes.substack.com/p/wsl-snaps-with-private-shared-memory)
 
 # systemd-networkd.service
 
