@@ -1,1 +1,0 @@
-Contributions to the Wiki are user-sourced and untested. The author makes no warranty, express or implied, with regard to their utility or functionality..
